@@ -1,0 +1,153 @@
+/* Chronos - event-history timeline (theme-safe: uses Tabler CSS variables). */
+
+.chronos-wrap .chronos-timeline {
+    position: relative;
+    margin-top: 4px;
+}
+
+.chronos-event {
+    display: grid;
+    grid-template-columns: 150px 40px 1fr;
+    align-items: start;
+    column-gap: 6px;
+}
+
+.chronos-time {
+    font-size: .82rem;
+    color: var(--tblr-secondary, #6b7280);
+    padding-top: 10px;
+    white-space: nowrap;
+    text-align: right;
+    padding-right: 8px;
+}
+
+.chronos-rail {
+    position: relative;
+    align-self: stretch;
+    display: flex;
+    justify-content: center;
+}
+.chronos-rail::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--tblr-border-color, #e5e7eb);
+}
+.chronos-dot {
+    position: relative;
+    z-index: 1;
+    width: 28px;
+    height: 28px;
+    margin-top: 6px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 15px;
+    background: var(--tblr-secondary, #6b7280);
+    box-shadow: 0 0 0 3px var(--tblr-bg-surface, #fff);
+}
+/* First / last dots trim the rail so it doesn't overshoot. */
+.chronos-event:first-child .chronos-rail::before { top: 8px; }
+.chronos-event:last-child .chronos-rail::before { bottom: calc(100% - 30px); }
+
+/* Per-type accent colours (white icon on a coloured disc). */
+.chronos-acc-status   .chronos-dot { background: #3b82f6; }
+.chronos-acc-loc      .chronos-dot { background: #06b6d4; }
+.chronos-acc-user     .chronos-dot { background: #6366f1; }
+.chronos-acc-group    .chronos-dot { background: #a855f7; }
+.chronos-acc-doc      .chronos-dot { background: #64748b; }
+.chronos-acc-return   .chronos-dot { background: #f59e0b; }
+.chronos-acc-handover .chronos-dot { background: #22c55e; }
+.chronos-acc-damage   .chronos-dot { background: #ef4444; }
+.chronos-acc-disposal .chronos-dot { background: #991b1b; }
+.chronos-acc-form     .chronos-dot { background: #6366f1; }
+.chronos-acc-link     .chronos-dot { background: #0ea5e9; }
+.chronos-acc-del      .chronos-dot { background: #ef4444; }
+.chronos-acc-create   .chronos-dot { background: #10b981; }
+.chronos-acc-plain    .chronos-dot { background: #6b7280; }
+
+/* Event-type badge (handover / return / damage…). */
+.chronos-badge {
+    font-size: .7rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+}
+.chronos-badge-return   { background: #f59e0b; }
+.chronos-badge-handover { background: #22c55e; }
+.chronos-badge-damage   { background: #ef4444; }
+.chronos-badge-disposal { background: #991b1b; }
+.chronos-badge-form     { background: #6366f1; }
+
+/* Clean OLD → NEW value rendering. */
+.chronos-old   { text-decoration: line-through; opacity: .55; }
+.chronos-new   { font-weight: 600; }
+.chronos-arrow { opacity: .5; font-size: .9em; vertical-align: -1px; margin: 0 2px; }
+.chronos-empty { opacity: .4; }
+.chronos-formname { font-weight: 600; }
+
+.chronos-body {
+    padding: 8px 0 14px 6px;
+    min-width: 0;
+}
+.chronos-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 2px;
+}
+.chronos-user {
+    font-weight: 600;
+    font-size: .9rem;
+}
+.chronos-user .ti { opacity: .6; }
+.chronos-field {
+    font-size: .76rem;
+    font-weight: 600;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--tblr-primary-lt, #eef2ff);
+    color: var(--tblr-primary, #4f46e5);
+}
+.chronos-change {
+    font-size: .9rem;
+    color: var(--tblr-body-color, #1f2937);
+    word-break: break-word;
+}
+.chronos-change b, .chronos-change strong { font-weight: 600; }
+
+.chronos-event:hover .chronos-body {
+    background: var(--tblr-bg-surface-secondary, rgba(0,0,0,.02));
+    border-radius: 8px;
+}
+
+@media (max-width: 640px) {
+    .chronos-event { grid-template-columns: 96px 18px 1fr; }
+    .chronos-time { font-size: .72rem; }
+}
+
+/* Handover / return summary table */
+.chronos-ho-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.chronos-ho-table th, .chronos-ho-table td {
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--tblr-border-color, #eef0f3);
+    text-align: left;
+    vertical-align: middle;
+}
+.chronos-ho-table th {
+    font-weight: 600;
+    opacity: .65;
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+.chronos-ho-table tbody tr:hover { background: var(--tblr-bg-surface-secondary, rgba(0, 0, 0, .03)); }
+.chronos-ho-table .chronos-badge .ti { font-size: .9em; vertical-align: -1px; }
